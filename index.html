@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #ffebee;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+            overflow: hidden; 
+        }
+        h1 { color: #d32f2f; font-size: 2.5rem; }
+        .buttons { margin-top: 20px; }
+        button {
+            padding: 15px 35px;
+            font-size: 20px;
+            margin: 10px;
+            cursor: pointer;
+            border: none;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+        #yesBtn { background-color: #4caf50; color: white; }
+        #noBtn { background-color: #f44336; color: white; }
+        
+        #response-img {
+            display: none;
+            width: 100vw;
+            height: 100vh;
+            object-fit: contain;
+            border: none;
+            background: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HAPPY MUSIC -->
+    <audio id="happy-music" loop>
+        <source src="happy.m4a" type="audio/mp4">
+    </audio>
+
+    <!-- SAD MUSIC -->
+    <audio id="sad-music" loop>
+        <source src="sad.m4a" type="audio/mp4">
+    </audio>
+
+    <div id="main-content">
+        <h1>Will you be my Valentine Nula??🌹</h1>
+        <div class="buttons">
+            <button id="yesBtn" onclick="respond('yes')">Yes!</button>
+            <button id="noBtn" onclick="respond('no')">No</button>
+        </div>
+    </div>
+
+    <img id="response-img" src="" alt="">
+
+    <script>
+        function respond(choice) {
+            // Hide question
+            document.getElementById('main-content').style.display = 'none';
+
+            const img = document.getElementById('response-img');
+            const happyMusic = document.getElementById('happy-music');
+            const sadMusic = document.getElementById('sad-music');
+
+            // Stop both first (in case clicked twice)
+            happyMusic.pause();
+            sadMusic.pause();
+
+            // Reset time
+            happyMusic.currentTime = 0;
+            sadMusic.currentTime = 0;
+
+            if (choice === 'yes') {
+                img.src = 'kante.jpg';
+                happyMusic.play();
+            } else {
+                img.src = 'sad-picture.jpg';
+                sadMusic.play();
+            }
+            
+            img.style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
